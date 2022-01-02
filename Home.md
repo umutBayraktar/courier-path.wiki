@@ -137,6 +137,147 @@ Matemetikte pisagor bağlantısı kullanılarak bulunan iki nokta arasındaki me
 
 ![oklıd-uzaklığı](http://ahmetcevahircinar.com.tr/wp-content/uploads/2017/04/oklid-genel.jpg)
 
+## API Listesi
 
+### **1. /add/courier/**
 
+    Kurye eklemek için kullanılan endpoint
+
+**Method**: POST
+
+**Parametreler**:
+
+- full_name: Kurye Adı
+**Body**:
+
+    {"full_name":"Kurye full name"}
+**Response**:
+
+    {"full_name":"Kurye full name"}
+
+### **2. /add/sender/**
+
+    Gönderici eklemek için kullanılan endpoint
+
+**Method**: POST
+
+**Parametreler**:
+
+- name: Gönderici adı
+- latitude: Gönderici enlem bilgisi (float)
+- longitude: Gönderici boylam bilgisi (float) 
+
+**Body**:
+
+    {
+      "name": "",    
+      "latitude": 0,
+      "longitude": 0
+    }
+
+**Response**:
+
+    {
+      "name": "string",
+      "latitude": 0,
+      "longitude": 0
+    }
+
+### **3. /add/order/{sender_id}**
+
+    Göndericiye sipariş ekler
+
+**Method**: POST
+
+**Parametreler**:
+
+- sender_id: Gönderici ID,url parametresi (int)
+- receiver: Alıcı adı
+- latitude: Teslimat noktası enlem bilgisi (float)
+- longitude: Teslimat noktası boylam bilgisi (float) 
+- courier: Gönderecek kurye bilgisi, herhangi bir kurye ataması yapılmak istenmiyorsa 0 gönderilir.
+
+**Body**:
+
+    {
+      "receiver": "string",
+      "latitude": 0,
+      "longitude": 0,
+      "courier": 0
+    }
+
+**Response**:
+
+    {
+      "receiver": "Teslımat noktası 1",
+      "latitude": 41.01631442368197,
+      "longitude": 29.12971815344735,
+      "courier": 0,
+      "id": 2
+    }
+- id: Teslimat noktası idsi
+
+### **4. /get/sender/**
+
+    Kuryeye en yakın göndericiyi döndürür.
+**Method**: POST
+
+**Parametreler**:
+
+- latitude: Kurye enlem bilgisi (float)
+- longitude: Kurye boylam bilgisi (float) 
+
+**Body**:
+
+    {
+      "latitude": 41.016144425298826,
+      "longitude": 29.130941240760812
+    }
+**Response**:
+
+    {
+      "sender": 1,
+      "distance": 0.2969817470915379
+    }
+
+- sender: Gönderici id si
+- distance: Gönderici uzaklığı
+
+### **5. /get/path/{sender_id}**
+
+    Teslimat rotası bilgisini döndürür.
+
+**Method**: POST
+
+**Parametreler**:
+
+- sender_id: Gönderici ID,url parametresi (int)
+- courier_id: Kurye ID,query parametresi (int)  
+
+**Body**:
+
+    {}
+
+**Response**:
+
+    {
+      "empty_orders": [],
+      "path_list": [
+        {
+          "receiver": "Alıcı adı",
+          "latitude": 41.0189776744114,
+          "longitude": 29.1256090093912,
+          "courier": 0,
+          "id": 7,
+          "distance": 0.6356283805402436
+        } ]
+}
+- empty_orders: Göndericinin Kurye atanmamıs siparişlerinin listesi.
+- path_list: Oluşturulan teslimat noktaları rotası
+    - receiver: Teslimat noktası adı
+    - latitude: Teslimat noktası enlem bilgisi
+    - longitude: Teslimat noktası boylam bilgisi
+    - courier: Teslimat noktası kurye bilgisi
+    - id: Teslimat noktası idsi
+    - distance: Teslimat noktasının önceki teslimat noktasına olan uzaklığı
 
