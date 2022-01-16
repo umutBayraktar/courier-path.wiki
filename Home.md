@@ -136,6 +136,9 @@ Detaylı Bilgi için [Tıklayınız](https://medium.com/@sddkal/koordinatlar-ara
 Matemetikte pisagor bağlantısı kullanılarak bulunan iki nokta arasındaki mesafe ölçüm birimidir. Buna göre iki boyutlu düzlemde iki nokta arasındaki mesafe basitçe iki noktanın x ve y koordinatlarının ayrı ayrı farklarının hipotenüs'üne eşittir.
 
 ![oklıd-uzaklığı](http://ahmetcevahircinar.com.tr/wp-content/uploads/2017/04/oklid-genel.jpg)
+### Trafik Parametresinin eklenmesi
+Uygulama içerisine Google Map API tarafından sunulan bölgedeki trafik verisinin de rota hesaplanırken parametre olarak eklenmesi planlanmıştı. Uzaklık * trafik katsayısı olarak rota hesaplaması yapılacaktı fakat Google Map tarafından sağlanan API'ın ücretli olması nedeniyle bu özellik şu anda eklenmedi.
+
 
 ## API Listesi
 
